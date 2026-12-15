@@ -84,8 +84,10 @@ galleryEl.insertAdjacentHTML("beforeend", markup);
 galleryEl.addEventListener("click", handleGallery);
 
 function handleGallery(event) {
+    event.preventDefault();
+
     if (event.target.nodeName === "IMG") {
-        event.preventDefault();
+
         console.log(event.target.dataset.source);
 
         const largeImage = event.target.dataset.source;
